@@ -1,0 +1,11 @@
+# personal playlist / account (copy app/js/config.example.js to app/js/config.js)
+app/js/config.js
+# build output, packages, TV settings, signing certificates
+dist/
+*.wgt
+*.p12
+*.pfx
+author.xml
+signature*.xml
+# local tool settings
+.claude/

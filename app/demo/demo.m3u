@@ -1,0 +1,37 @@
+#EXTM3U url-tvg="demo/demo-epg.xml"
+#EXTINF:-1 tvg-id="demo.news" tvg-chno="1" tvg-name="Mego News" group-title="News",Mego News HD
+https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8
+#EXTINF:-1 tvg-id="demo.sports" tvg-chno="2" tvg-name="Mego Sports" group-title="Sports",Mego Sports HD
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="demo.multi" tvg-chno="3" tvg-name="Multi Audio Test" group-title="Test Channels",Multi Audio & Subtitles Test
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="demo.kids" tvg-chno="4" tvg-name="Mego Kids" tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg" group-title="Kids",Mego Kids
+https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+#EXTINF:-1 tvg-id="demo.docs" tvg-chno="5" tvg-name="Mego Docs" group-title="Documentary",Mego Documentary
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-id="demo.cinema" tvg-chno="6" tvg-name="Mego Cinema" group-title="Movies Channels",Mego Cinema
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg" tvg-type="movie" group-title="Animation",Big Buck Bunny (2008)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg" group-title="Animation",Elephants Dream (2006)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg" group-title="Fantasy",Sintel (2010)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg" group-title="Sci-Fi",Tears of Steel (2012)
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerBlazes.jpg" group-title="Short Films",For Bigger Blazes
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerEscapes.jpg" group-title="Short Films",For Bigger Escapes
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerJoyrides.jpg" group-title="Demo Shows",Open Movie Stories S01E01 The Bunny
+https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerJoyrides.jpg" group-title="Demo Shows",Open Movie Stories S01E02 The Dream
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerJoyrides.jpg" group-title="Demo Shows",Open Movie Stories S01E03 The Dragon
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerJoyrides.jpg" group-title="Demo Shows",Open Movie Stories S02E01 The Robots
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerMeltdowns.jpg" group-title="Demo Shows",Short Ads Show S01E01 Blazes
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
+#EXTINF:-1 tvg-logo="https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerMeltdowns.jpg" group-title="Demo Shows",Short Ads Show S01E02 Meltdowns
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4
