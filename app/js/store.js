@@ -25,7 +25,9 @@ var Store = (function () {
     h24: false,
     autoNext: true,
     autoRefresh: 'off',    // off | start | daily
-    seekStep: 10           // seconds
+    seekStep: 10,          // seconds
+    theme: 'classic',      // classic | dark | midnight | emerald | purple | burgundy | ramadan | eid | christmas
+    newHours: 24           // movies / series added in the last N hours get a NEW ribbon
   };
   function settings() {
     var s = get('settings', {});

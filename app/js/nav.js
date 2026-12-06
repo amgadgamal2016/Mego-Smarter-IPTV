@@ -76,7 +76,14 @@ var Nav = (function () {
             p.scrollTop = ny; p.__ty = ny; p.__tyAt = now;
           }
         }
-        if (p.classList.contains('hscroll')) {
+        if (p.classList.contains('hscroll') && window.I18n && I18n.rtl) {
+          /* right-to-left rows: browsers disagree on what scrollLeft means here, but in all of them
+             a bigger scrollLeft shows content further right, so move by the visible difference */
+          var mR = Math.min(60, pr.width / scale / 6) * scale, d = 0;
+          if (er.left < pr.left + mR) d = er.left - (pr.left + mR);
+          else if (er.right > pr.right - mR) d = er.right - (pr.right - mR);
+          if (Math.abs(d) > 0.5) { p.style.scrollBehavior = 'auto'; p.scrollLeft += d / scale; }
+        } else if (p.classList.contains('hscroll')) {
           var curX = p.__tx != null && now - p.__txAt < 700 ? p.__tx : p.scrollLeft;
           var left = (er.left - pr.left) / scale + p.scrollLeft, right = left + er.width / scale, vw = pr.width / scale;
           var mX = Math.min(60, vw / 6), nx = curX;

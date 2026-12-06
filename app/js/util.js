@@ -26,14 +26,18 @@ var U = (function () {
     d = d || new Date();
     var hh = d.getHours(), mm = d.getMinutes();
     if (h24) return pad(hh) + ':' + pad(mm);
-    var ap = hh >= 12 ? 'pm' : 'am';
+    var ap = window.I18n && I18n.rtl ? (hh >= 12 ? 'م' : 'ص') : hh >= 12 ? 'pm' : 'am';
     hh = hh % 12; if (hh === 0) hh = 12;
     return pad(hh) + ':' + pad(mm) + ' ' + ap;
   }
 
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  function fmtDate(d) { d = d || new Date(); return MONTHS[d.getMonth()] + ' ' + pad(d.getDate()) + ', ' + d.getFullYear(); }
+  if (window.I18n && I18n.rtl) {
+    MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  }
+  function fmtDate(d) { d = d || new Date(); if (window.I18n && I18n.rtl) return pad(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); return MONTHS[d.getMonth()] + ' ' + pad(d.getDate()) + ', ' + d.getFullYear(); }
   function fmtShortDate(ts) { var d = new Date(ts); return pad(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
   function fmtDay(d) { return DAYS[d.getDay()] + ' ' + pad(d.getDate()) + ' ' + MONTHS[d.getMonth()]; }
 

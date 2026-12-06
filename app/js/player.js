@@ -303,13 +303,13 @@ function PlayerScreen(params) {
     $('.pl-logo').innerHTML = logo ? '<img src="' + U.esc(logo) + '" onerror="this.remove()">' : '';
     if (isLive) {
       $('.pl-title').textContent = item.num + '  ·  ' + item.name;
-      $('.pl-sub').textContent = Api.catName('live', item.cat);
+      $('.pl-sub').textContent = I18n.cat(Api.catName('live', item.cat));
     } else if (kind === 'episode') {
       $('.pl-title').textContent = params.seriesName || '';
       $('.pl-sub').textContent = 'S' + U.pad(item.season) + ' E' + U.pad(item.episode) + (item.title ? '  ·  ' + item.title : '');
     } else {
       $('.pl-title').textContent = item.name;
-      $('.pl-sub').textContent = Api.catName('movie', item.cat);
+      $('.pl-sub').textContent = I18n.cat(Api.catName('movie', item.cat));
     }
     renderEpg();
   }

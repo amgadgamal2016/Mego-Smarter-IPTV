@@ -66,6 +66,8 @@ var App = (function () {
   }
 
   function start() {
+    I18n.start();
+    App.setTheme(Store.settings().theme);
     fit();
     window.addEventListener('resize', fit);
     registerKeys();
@@ -111,6 +113,13 @@ var App = (function () {
     });
   }
 
+  /* Settings > Theme: a class on <html>, applied at once (no restart) */
+  function setTheme(t) {
+    var h = document.documentElement;
+    h.className = h.className.replace(/(^|\s)theme-\S+/g, ' ').trim();
+    if (/^(dark|midnight|emerald|purple|burgundy|ramadan|eid|christmas)$/.test(t)) h.classList.add('theme-' + t);   // removed / unknown themes fall back to Classic
+  }
+  app.setTheme = setTheme;
   app.exit = exit;
   app.tick = tick;
   app.start = start;

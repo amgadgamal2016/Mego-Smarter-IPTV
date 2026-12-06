@@ -2,7 +2,7 @@
 var Screens = (function () {
   'use strict';
   var esc = U.esc;
-  var CHUNK = 120;
+  var CHUNK = 60;
 
   function topbar(title, ic) {
     return '<div class="topbar">' +
@@ -68,6 +68,14 @@ var Screens = (function () {
     Prefs.requirePin('Manage categories').then(function (ok) { if (ok) Router.push(manageCats, { type: type }); });
   }
   var CHECK = '<span class="w-badge">' + U.icon('check') + '</span>';
+  /* how long something counts as NEW (Settings > Mark as NEW for) */
+  function isNewTs(sec) { return !!sec && Date.now() - sec * 1000 < (Store.settings().newHours || 24) * 3600000; }
+  var NEW_RIBBON = '<div class="ep-badge ep-ribbon"><span>NEW</span></div>';
+  var NEW_OPTS = [[12, '12 hours'], [24, '1 day'], [48, '2 days'], [72, '3 days'], [168, '7 days'], [336, '14 days']];
+  var THEMES = [['classic', 'Classic'], ['dark', 'Dark'], ['midnight', 'Midnight Blue'], ['emerald', 'Emerald'], ['purple', 'Royal Purple'], ['burgundy', 'Burgundy'],
+    ['ramadan', 'Ramadan'], ['eid', 'Eid'], ['christmas', 'Christmas']];
+  function themeLabel(t) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === t) return THEMES[i][1]; return 'Classic'; }
+  function newLabel(h) { for (var i = 0; i < NEW_OPTS.length; i++) if (NEW_OPTS[i][0] === h) return NEW_OPTS[i][1]; return h + ' hours'; }
 
   function loaderProgress(t) { U.loader(true, t); }
 
@@ -247,7 +255,7 @@ var Screens = (function () {
         var se = sr[f.id];
         if (!se || Prefs.blocked('series', se.cat)) return;
         var c = Api.epCount(se), n = c && c.seen != null && c.n > c.seen ? c.n - c.seen : 0;
-        var fresh = se.lm && Date.now() - se.lm * 1000 < 3 * 86400000;
+        var fresh = isNewTs(se.lm);
         if (!n && !fresh) return;
         ne.push({ lm: se.lm || 0, logo: se.logo, title: cleanTitle(se.name), badge: n ? '+' + n + ' NEW' : 'NEW',
           sub: n ? n + ' new episode' + (n > 1 ? 's' : '') : 'Updated ' + ago(se.lm), open: function () { Router.push(seriesDetail, { item: se }); } });
@@ -318,6 +326,7 @@ var Screens = (function () {
       }).join(' ');
     }
     t = t || String(name || '');
+    if (I18n.rtl) t = I18n.cat(t);                                       // Arabic interface: word glossary
     var m = t.match(/[A-Za-z\u0621-\u064A0-9]/);
     return { text: t, isNew: isNew, letter: m ? m[0].toUpperCase() : '•' };
   }
@@ -470,6 +479,7 @@ var Screens = (function () {
         return head + seriesBadge(it) + (allSeen ? CHECK : '') + title + '<div class="card-sub">' + seriesSub(it) + '</div>' + '</div>';
       }
       if (Prefs.isWatched('m:' + it.id)) prog = CHECK;
+      else if (isNewTs(it.ad)) prog += NEW_RIBBON;                       // added recently (Settings > Mark as NEW for)
       return head + prog + title + '<div class="card-sub">' + (it.year || '&nbsp;') + '</div>' + '</div>';
     }
 
@@ -568,7 +578,7 @@ var Screens = (function () {
       if (nn.next) pr += '<div class="pv-prog next"><div class="pv-label"><span class="tag">NEXT</span>' + U.fmtClock(new Date(nn.next.start), h24) + '</div><div class="pv-ptitle">' + esc(nn.next.title) + '</div></div>';
       if (!pr) pr = '<div class="pv-none">' + (Api.liveEpgAvailable() ? 'No program information for this channel' : 'Add an EPG link in Settings to see program info') + '</div>';
       prev.innerHTML = '<div class="pv-logo">' + U.imgHTML(it.logo, it.name, 'pv-img') + '</div><div class="pv-name">' + esc(it.name) + '</div>' +
-        '<div class="pv-cat">' + esc(Api.catName('live', it.cat)) + (Store.isFav('live', it.id) ? '  ·  ★ Favorite' : '') + '</div>' + pr;
+        '<div class="pv-cat">' + esc(catLabel(Api.catName('live', it.cat)).text) + (Store.isFav('live', it.id) ? '  ·  ★ Favorite' : '') + '</div>' + pr;
       U.lazyImages(prev);
     }, 180);
 
@@ -576,7 +586,7 @@ var Screens = (function () {
       var it = curList[idx];
       if (!it) return;
       if (searching()) Search.remember(inp.value);
-      if (isLive) Router.push(PlayerScreen, { kind: 'live', list: curList, index: idx, listName: curCat.name });
+      if (isLive) Router.push(PlayerScreen, { kind: 'live', list: curList, index: idx, listName: String(curCat.id).charAt(0) === '_' ? curCat.name : catLabel(curCat.name).text });
       else if (type === 'movie') Router.push(movieDetail, { item: it });
       else Router.push(seriesDetail, { item: it });
     }
@@ -608,7 +618,7 @@ var Screens = (function () {
     inp.addEventListener('input', U.debounce(runSearch, 300));
     function searching() { return curCat && curCat.id === '__search'; }
 
-    var catFocus = U.debounce(function (i) { showCat(i); }, 260);
+    var catFocus = U.debounce(function (i) { showCat(i); }, 350);
     function bindMenu() {
       U.$$('.cat', catBox).forEach(function (c) {
         if (c.classList.contains('cat-manage')) { onOk(c, function () { openManage(type); }); return; }
@@ -679,11 +689,11 @@ var Screens = (function () {
       },
       onKey: function (a) {
         var cur0 = Nav.current();
-        if (cur0 === inp && (a === 'down' || a === 'right') && searching()) {
+        if (cur0 === inp && (a === 'down' || a === I18n.fwd) && searching()) {
           var f0 = U.$('.f', box);
           if (f0) { Nav.focus(f0); return true; }
         }
-        if (a === 'right' && catBox.contains(Nav.current())) {
+        if (a === I18n.fwd && catBox.contains(Nav.current())) {
           var t = box.__last && box.contains(box.__last) ? box.__last : U.$('.f', box);
           if (t) Nav.focus(t);
           return true;
@@ -734,7 +744,7 @@ var Screens = (function () {
     var c = Api.epCount(it);
     var label = '';
     if (c && c.seen != null && c.n > c.seen) label = '+' + (c.n - c.seen) + ' NEW';                 // new since you last opened it
-    else if (it.lm && Date.now() - it.lm * 1000 < 86400000) label = 'NEW';                           // episode added in the last 24 hours
+    else if (isNewTs(it.lm)) label = 'NEW';                                                         // episode added recently (Settings > Mark as NEW for)
     return label ? '<div class="ep-badge ep-ribbon"><span>' + label + '</span></div>' : '';
   }
 
@@ -742,7 +752,7 @@ var Screens = (function () {
   function metaChips(list) { return list.filter(Boolean).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join(''); }
   function catName(type, id) {
     var cs = content()[type].cats;
-    for (var i = 0; i < cs.length; i++) if (cs[i].id === id) return cs[i].name;
+    for (var i = 0; i < cs.length; i++) if (cs[i].id === id) return catLabel(cs[i].name).text;
     return id;
   }
 
@@ -912,7 +922,7 @@ var Screens = (function () {
             '<div class="epc-thumb">' + U.imgHTML(e.logo || it.logo, it.name, 'epc-img') +
             '<span class="epc-num">E' + U.pad(e.episode) + '</span>' + (done ? '<span class="epc-done">' + U.icon('check') + 'Watched</span>' : '') +
             U.icon('playCircle', 'epc-play') + (x && !done ? '<div class="card-prog"><i style="width:' + pct + '%"></i></div>' : '') + '</div>' +
-            '<div class="epc-title" dir="auto">' + (e.title && !/^episode\s*\d+$/i.test(e.title) ? esc(e.title) : 'Episode ' + e.episode) + '</div>' +
+            '<div class="epc-title" dir="auto">' + (e.title && !/^episode\s*\d+$/i.test(e.title) ? esc(e.title) : I18n.T('Episode ' + e.episode)) + '</div>' +
             '<div class="epc-sub">S' + U.pad(e.season) + ' · E' + U.pad(e.episode) + (e.duration ? '  ·  ' + esc(e.duration) : '') + (x && !done ? '  ·  ' + U.fmtDur(x.pos) : '') + '</div></div>';
         }
         return '<div class="ep f" data-i="' + i + '">' + U.imgHTML(e.logo || it.logo, it.name, 'ep-thumb') +
@@ -1075,6 +1085,7 @@ var Screens = (function () {
     var data = content().live;
     var catList = [{ id: '__all', name: 'All Channels' }, { id: '__fav', name: 'Favorites' }].concat(data.cats);
     var cat = catList[0], channels = [], rendered = 0;
+    function gcName(c) { return String(c.id).charAt(0) === '_' ? c.name : catLabel(c.name).text; }
     var winStart = 0;
     function resetWindow() { var n = Date.now(); winStart = n - (n % 1800000) - 1800000; }
     resetWindow();
@@ -1153,7 +1164,7 @@ var Screens = (function () {
       U.lazyImages(rowsBox);
     }
     function renderAll(keepRow) {
-      U.$('.gd-cat', el).innerHTML = U.icon('list') + esc(cat.name) + '  (' + channels.length + ')';
+      U.$('.gd-cat', el).innerHTML = U.icon('list') + esc(gcName(cat)) + '  (' + channels.length + ')';
       renderTimes();
       var need = Math.max(rendered, 50);
       rowsBox.innerHTML = ''; rendered = 0;
@@ -1194,7 +1205,7 @@ var Screens = (function () {
       renderAll(ci != null ? +ci : null);
     }
     function pickCat() {
-      Modal.menu('Category', catList.map(function (c, i) { return { label: c.name, value: i, checked: c === cat }; })).then(function (i) {
+      Modal.menu('Category', catList.map(function (c, i) { return { label: gcName(c), value: i, checked: c === cat }; })).then(function (i) {
         if (i == null) return;
         cat = catList[i]; channels = chanList(); rendered = 0; rowsBox.scrollTop = 0;
         renderAll(0);
@@ -1444,6 +1455,14 @@ var Screens = (function () {
     function rows() {
       var s = Store.settings(), pl = Store.playlist() || {};
       return [
+        { ic: 'info', label: 'Interface language', val: I18n.lang === 'ar' ? 'العربية' : 'English  (الإنجليزية)', fn: function () {
+          Modal.menu('Interface language', [{ label: 'العربية', value: 'ar', checked: I18n.lang === 'ar' }, { label: 'English  (الإنجليزية)', value: 'en', checked: I18n.lang !== 'ar' }]).then(function (v) {
+            if (!v || v === I18n.lang) return;
+            Store.set('lang', v);
+            U.loader(true, v === 'ar' ? 'جاري تغيير اللغة…' : 'Changing the language…');
+            setTimeout(function () { location.reload(); }, 150);        // the whole app restarts in the new language
+          });
+        } },
         { ic: 'swap', label: 'Playlists', val: (pl.name || '') + (Store.playlists().length > 1 ? '  (' + Store.playlists().length + ' saved)' : ''), fn: function () { Router.push(playlists); } },
         { ic: 'edit', label: 'Playlist name', val: pl.name || '', fn: function () { renamePlaylist(pl); } },
         { ic: 'edit', label: 'Edit playlist login / link', val: '', fn: function () { Router.push(setup); } },
@@ -1471,6 +1490,15 @@ var Screens = (function () {
             if (!v) return; Store.set('kbdLang', v); render();
           });
         } },
+        { ic: 'star', label: 'Theme', val: themeLabel(s.theme), fn: function () {
+          var cur = Store.settings().theme || 'classic';
+          Modal.menu('Theme', THEMES.map(function (o) { return { label: o[1], value: o[0], checked: o[0] === cur }; })).then(function (v) {
+            if (!v || v === cur) return;
+            Store.setSetting('theme', v); App.setTheme(v); render();
+            U.toast(I18n.T('Theme changed'));
+          });
+        } },
+        { ic: 'star', label: 'Mark as NEW (movies & series)', val: newLabel(s.newHours || 24), fn: function () { choose('Mark as NEW for', 'newHours', NEW_OPTS); } },
         { ic: 'list', label: 'Manage categories', val: 'Hide · reorder · lock', fn: function () {
           Modal.menu('Manage categories', [{ label: 'Live TV', value: 'live' }, { label: 'Movies', value: 'movie' }, { label: 'Series', value: 'series' }]).then(function (v) { if (v) openManage(v); });
         } },
