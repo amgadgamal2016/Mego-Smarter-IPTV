@@ -72,7 +72,7 @@ var Screens = (function () {
   function isNewTs(sec) { return !!sec && Date.now() - sec * 1000 < (Store.settings().newHours || 24) * 3600000; }
   var NEW_RIBBON = '<div class="ep-badge ep-ribbon"><span>NEW</span></div>';
   var NEW_OPTS = [[12, '12 hours'], [24, '1 day'], [48, '2 days'], [72, '3 days'], [168, '7 days'], [336, '14 days']];
-  var THEMES = [['classic', 'Classic'], ['dark', 'Dark'], ['midnight', 'Midnight Blue'], ['emerald', 'Emerald'], ['purple', 'Royal Purple'], ['burgundy', 'Burgundy'],
+  var THEMES = [['classic', 'Classic'], ['dark', 'Dark'], ['midnight', 'Midnight Blue'], ['emerald', 'Emerald'], ['purple', 'Royal Purple'], ['burgundy', 'Burgundy'], ['sunset', 'Sunset'], ['aurora', 'Aurora'],
     ['ramadan', 'Ramadan'], ['eid', 'Eid'], ['christmas', 'Christmas']];
   function themeLabel(t) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === t) return THEMES[i][1]; return 'Classic'; }
   function newLabel(h) { for (var i = 0; i < NEW_OPTS.length; i++) if (NEW_OPTS[i][0] === h) return NEW_OPTS[i][1]; return h + ' hours'; }

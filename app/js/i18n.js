@@ -94,7 +94,7 @@ var I18n = (function () {
     'Interface language': 'لغة الواجهة', 'Mark as NEW for': 'مدة علامة "جديد"', 'Mark as NEW (movies & series)': 'مدة علامة "جديد" (أفلام ومسلسلات)',
     '12 hours': '12 ساعة', '1 day': 'يوم واحد', '2 days': 'يومان', '3 days': '3 أيام', '7 days': '7 أيام', '14 days': '14 يوماً',
     'Changing the language…': 'جاري تغيير اللغة…', 'Theme': 'المظهر', 'Theme changed': 'تم تغيير المظهر', 'Classic': 'كلاسيكي',
-    'Ramadan': 'رمضان', 'Eid': 'العيد', 'Christmas': 'الكريسماس', 'Dark': 'داكن', 'Midnight Blue': 'أزرق ليلي', 'Emerald': 'زمردي', 'Royal Purple': 'بنفسجي ملكي', 'Burgundy': 'عنابي',
+    'Ramadan': 'رمضان', 'Eid': 'العيد', 'Christmas': 'الكريسماس', 'Dark': 'داكن', 'Midnight Blue': 'أزرق ليلي', 'Emerald': 'زمردي', 'Royal Purple': 'بنفسجي ملكي', 'Burgundy': 'عنابي', 'Sunset': 'غروب الشمس', 'Aurora': 'الشفق القطبي',
     // search
     'Live Channels': 'القنوات المباشرة', 'Keyboard': 'لوحة المفاتيح', 'Recent searches': 'عمليات البحث الأخيرة', 'See all': 'عرض الكل',
     'Search channels, movies and series - عربي or English': 'ابحث في القنوات والأفلام والمسلسلات - عربي أو English',

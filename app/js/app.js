@@ -117,7 +117,7 @@ var App = (function () {
   function setTheme(t) {
     var h = document.documentElement;
     h.className = h.className.replace(/(^|\s)theme-\S+/g, ' ').trim();
-    if (/^(dark|midnight|emerald|purple|burgundy|ramadan|eid|christmas)$/.test(t)) h.classList.add('theme-' + t);   // removed / unknown themes fall back to Classic
+    if (/^(dark|midnight|emerald|purple|burgundy|sunset|aurora|ramadan|eid|christmas)$/.test(t)) h.classList.add('theme-' + t);   // removed / unknown themes fall back to Classic
   }
   app.setTheme = setTheme;
   app.exit = exit;
